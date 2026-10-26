@@ -1,0 +1,92 @@
+/* warning.css — 拦截遮罩层样式 */
+
+/* 默认隐藏，由 content.js 在收到拦截指令后改为 flex */
+#security-blocker-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 10, 10, 0.97);
+    color: #ff4d4d;
+    z-index: 2147483647; /* 浏览器最大 z-index，确保在所有元素之上 */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* display:none 和 display:flex 不能同时写在一个规则里 */
+/* 需要显示时由 JS 设置 style.display = 'flex' */
+
+.warning-container {
+    border: 2px solid #ff4d4d;
+    padding: 40px;
+    max-width: 580px;
+    background: #0a0a0a;
+    box-shadow: 0 0 30px rgba(255, 77, 77, 0.6);
+    border-radius: 8px;
+}
+
+.warning-icon {
+    font-size: 72px;
+    margin-bottom: 16px;
+}
+
+.warning-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ff4d4d;
+    margin-bottom: 12px;
+}
+
+.warning-detail {
+    font-size: 15px;
+    color: #cccccc;
+    max-width: 480px;
+    margin: 0 auto 24px;
+    line-height: 1.7;
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid #ff4d4d;
+    color: #ff4d4d;
+    padding: 10px 28px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.action-btn:hover {
+    background: #ff4d4d;
+    color: #000;
+}
+
+/* 扫描线动画 */
+.scanner-line {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 77, 77, 0.4);
+    box-shadow: 0 0 12px #ff4d4d;
+    animation: scan 3s linear infinite;
+    pointer-events: none;
+}
+
+.scanner-line:first-child {
+    animation-delay: 0s;
+}
+
+.scanner-line:last-child {
+    animation-delay: 1.5s;
+}
+
+@keyframes scan {
+    0%   { top: 0; }
+    100% { top: 100vh; }
+}
